@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ProBuild Hardware — Kuwait</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #854F0B;
+    --text: #1a1a18;
+    --text-muted: #6b6b60;
+    --border: rgba(0,0,0,0.1);
+    --bg: #f7f5f0;
+    --white: #ffffff;
+    --green: #3B6D11;
+    --green-bg: #EAF3DE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 60px;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 22px; letter-spacing: 1px;
+    color: var(--white); display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 34px; height: 34px; background: var(--amber);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { display: block; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); font-size: 14px; text-decoration: none;
+    letter-spacing: 0.5px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-btn {
+    padding: 7px 18px; border-radius: 6px; font-size: 13px;
+    cursor: pointer; font-family: 'Barlow', sans-serif;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: #fff; transition: all 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); }
+  .nav-btn.primary { background: var(--amber); border-color: var(--amber); }
+  .nav-btn.primary:hover { background: var(--amber-dark); border-color: var(--amber-dark); }
+  .cart-btn {
+    display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.75);
+    font-size: 14px; cursor: pointer; background: none; border: none;
+    font-family: 'Barlow', sans-serif; transition: color 0.2s;
+  }
+  .cart-btn:hover { color: #fff; }
+  .cart-count {
+    background: var(--amber); color: #fff;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--text);
+    padding: 80px 40px;
+    display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(186,117,23,0.15) 0%, transparent 70%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(186,117,23,0.2); color: #FAC775;
+    font-size: 12px; padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 20px; font-weight: 500; letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px; font-weight: 700; line-height: 1.05;
+    color: #fff; margin-bottom: 16px; letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--amber); }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 28px; max-width: 420px; }
+  .hero-btns { display: flex; gap: 12px; }
+  .btn-large {
+    padding: 13px 28px; border-radius: 8px; font-size: 15px;
+    cursor: pointer; font-family: 'Barlow', sans-serif; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-large.primary { background: var(--amber); color: #fff; border: none; }
+  .btn-large.primary:hover { background: var(--amber-dark); }
+  .btn-large.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-large.ghost:hover { background: rgba(255,255,255,0.07); }
+  .hero-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-visual svg { opacity: 0.9; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--amber);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 20px 30px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; color: #fff; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; letter-spacing: 0.5px; }
+
+  /* SEARCH BAR */
+  .search-section { background: var(--white); padding: 28px 40px; border-bottom: 1px solid var(--border); }
+  .search-wrap {
+    max-width: 700px; margin: 0 auto;
+    display: flex; gap: 10px;
+  }
+  .search-input {
+    flex: 1; padding: 12px 18px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 15px; font-family: 'Barlow', sans-serif;
+    background: var(--bg); outline: none; transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--amber); }
+  .search-btn {
+    padding: 12px 24px; background: var(--amber); color: #fff;
+    border: none; border-radius: 8px; font-size: 14px; cursor: pointer;
+    font-family: 'Barlow', sans-serif; font-weight: 500;
+  }
+  .search-btn:hover { background: var(--amber-dark); }
+
+  /* CATEGORIES */
+  .section { padding: 48px 40px; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.3px; }
+  .see-all { font-size: 14px; color: var(--amber); text-decoration: none; font-weight: 500; }
+  .see-all:hover { color: var(--amber-dark); }
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 16px; text-align: center; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; color: inherit; display: block;
+  }
+  .cat-card:hover { border-color: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(186,117,23,0.12); }
+  .cat-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+  .cat-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.3px; }
+  .cat-count { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  /* PRODUCTS */
+  .products-section { background: var(--white); padding: 48px 40px; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .prod-card {
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background: var(--bg); cursor: pointer; transition: all 0.2s;
+  }
+  .prod-card:hover { border-color: rgba(186,117,23,0.4); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .prod-img {
+    height: 140px; background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; border-bottom: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .prod-card:hover .prod-img { transform: scale(1.03); }
+  .prod-body { padding: 14px; }
+  .prod-badges { display: flex; gap: 6px; margin-bottom: 8px; }
+  .badge {
+    font-size: 10px; padding: 3px 8px; border-radius: 20px;
+    font-weight: 600; letter-spacing: 0.3px;
+  }
+  .badge.new { background: var(--green-bg); color: var(--green); }
+  .badge.sale { background: #FCEBEB; color: #A32D2D; }
+  .badge.best { background: var(--amber-light); color: var(--amber-dark); }
+  .prod-name { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .prod-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+  .prod-footer { display: flex; justify-content: space-between; align-items: center; }
+  .prod-price { font-size: 18px; font-weight: 500; color: var(--amber); font-family: 'Barlow Condensed', sans-serif; }
+  .prod-price small { font-size: 12px; color: var(--text-muted); text-decoration: line-through; margin-right: 4px; font-family: 'Barlow', sans-serif; font-weight: 400; }
+  .add-btn {
+    padding: 7px 14px; background: var(--amber); color: #fff;
+    border: none; border-radius: 6px; font-size: 12px; cursor: pointer;
+    font-family: 'Barlow', sans-serif; font-weight: 500; transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--amber-dark); }
+
+  /* PROMO BANNER */
+  .promo-section { padding: 0 40px 48px; }
+  .promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .promo-card {
+    border-radius: 14px; padding: 32px; position: relative; overflow: hidden;
+  }
+  .promo-card.dark { background: var(--text); color: #fff; }
+  .promo-card.amber { background: var(--amber); color: #fff; }
+  .promo-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .promo-card p { font-size: 14px; opacity: 0.75; margin-bottom: 18px; line-height: 1.5; }
+  .promo-btn {
+    display: inline-block; padding: 9px 22px; border-radius: 7px;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    font-family: 'Barlow', sans-serif; text-decoration: none;
+  }
+  .promo-card.dark .promo-btn { background: var(--amber); color: #fff; border: none; }
+  .promo-card.amber .promo-btn { background: #fff; color: var(--amber); border: none; }
+  .promo-deco {
+    position: absolute; right: -20px; bottom: -20px;
+    font-size: 100px; opacity: 0.08;
+  }
+
+  /* FEATURES */
+  .features-section { background: var(--white); padding: 48px 40px; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .feature-item { text-align: center; padding: 16px; }
+  .feature-icon {
+    width: 52px; height: 52px; background: var(--amber-light);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin: 0 auto 12px;
+  }
+  .feature-title { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 48px 40px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .testimonial-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  }
+  .stars { color: var(--amber); font-size: 14px; margin-bottom: 10px; }
+  .testimonial-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--amber-light); color: var(--amber-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .author-name { font-size: 13px; font-weight: 500; }
+  .author-role { font-size: 11px; color: var(--text-muted); }
+
+  /* NEWSLETTER */
+  .newsletter { background: var(--text); padding: 48px 40px; text-align: center; }
+  .newsletter h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .newsletter p { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 24px; }
+  .newsletter-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+  .newsletter-input {
+    flex: 1; padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07); color: #fff; font-size: 14px;
+    font-family: 'Barlow', sans-serif; outline: none;
+  }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.35); }
+  .newsletter-btn {
+    padding: 12px 22px; background: var(--amber); color: #fff;
+    border: none; border-radius: 8px; font-size: 14px; cursor: pointer;
+    font-family: 'Barlow', sans-serif; font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111110; padding: 48px 40px 24px; color: rgba(255,255,255,0.6);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .logo { margin-bottom: 12px; color: #fff; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; }
+  .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 0.5px; margin-bottom: 14px; text-transform: uppercase; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+  /* CART NOTIFICATION */
+  .notif {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--text); color: #fff; padding: 12px 20px;
+    border-radius: 10px; font-size: 14px;
+    transform: translateY(80px); opacity: 0; transition: all 0.3s;
+    z-index: 999; border-left: 3px solid var(--amber);
+  }
+  .notif.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+    .hero-visual { display: none; }
+    .hero h1 { font-size: 42px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .section, .products-section, .features-section, .testimonials-section, .promo-section { padding: 32px 20px; }
+    .search-section { padding: 20px; }
+    .newsletter { padding: 32px 20px; }
+    footer { padding: 32px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M3 15L9 3L15 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.5 10.5H12.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    ProBuild Hardware
+  </div>
+  <div class="nav-links">
+    <a href="#categories">Products</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Deals</a>
+    <a href="#features">Services</a>
+    <a href="#footer">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="showNotif('Cart opened!')">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-btn primary" onclick="showNotif('Welcome back!')">Sign in</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">🔥 New arrivals — Power Tools 2025</div>
+    <h1>Build Better.<br/>Build <span>Stronger.</span></h1>
+    <p>Kuwait's trusted hardware supplier. Professional tools, building materials, and contractor supplies — all under one roof.</p>
+    <div class="hero-btns">
+      <button class="btn-large primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop now</button>
+      <button class="btn-large ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse categories</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="80" stroke="rgba(186,117,23,0.2)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="55" stroke="rgba(186,117,23,0.15)" stroke-width="1"/>
+      <path d="M60 140 L100 60 L140 140" stroke="#BA7517" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M72 115 L128 115" stroke="#BA7517" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="8" fill="#BA7517" opacity="0.6"/>
+      <path d="M85 60 L100 40 L115 60" stroke="rgba(186,117,23,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="88" y="140" width="24" height="4" rx="2" fill="#BA7517" opacity="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">5,000+</div><div class="stat-label">Products in stock</div></div>
+  <div class="stat-item"><div class="stat-num">24hr</div><div class="stat-label">Fast delivery</div></div>
+  <div class="stat-item"><div class="stat-num">10 yrs</div><div class="stat-label">In business</div></div>
+  <div class="stat-item"><div class="stat-num">3,200+</div><div class="stat-label">Happy customers</div></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search for tools, materials, supplies..." id="searchInput"/>
+    <button class="search-btn" onclick="showNotif('Searching for: ' + document.getElementById('searchInput').value)">Search</button>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <div class="section-title">Shop by category</div>
+    <a href="#" class="see-all">View all categories →</a>
+  </div>
+  <div class="categories-grid">
+    <a href="#products" class="cat-card"><span class="cat-emoji">🔧</span><div class="cat-name">Hand Tools</div><div class="cat-count">320 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">⚡</span><div class="cat-name">Power Tools</div><div class="cat-count">185 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🪛</span><div class="cat-name">Fasteners</div><div class="cat-count">540 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🚿</span><div class="cat-name">Plumbing</div><div class="cat-count">210 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">💡</span><div class="cat-name">Electrical</div><div class="cat-count">290 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🎨</span><div class="cat-name">Paint & Finish</div><div class="cat-count">160 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🏗️</span><div class="cat-name">Building Materials</div><div class="cat-count">430 items</div></a>
+    <a href="#products" class="cat-card"><span class="cat-emoji">🛡️</span><div class="cat-name">Safety Gear</div><div class="cat-count">95 items</div></a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <div class="section-title">Featured products</div>
+    <a href="#" class="see-all">View all products →</a>
+  </div>
+  <div class="products-grid">
+    <div class="prod-card">
+      <div class="prod-img">🔨</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge best">Best Seller</span></div>
+        <div class="prod-name">Heavy-duty Claw Hammer</div>
+        <div class="prod-desc">16oz steel head, non-slip rubber grip handle. Forged steel construction.</div>
+        <div class="prod-footer"><div class="prod-price">KD 4.50</div><button class="add-btn" onclick="addToCart('Hammer')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🪚</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge new">New</span></div>
+        <div class="prod-name">Cordless Circular Saw</div>
+        <div class="prod-desc">18V, 165mm blade, with 2× batteries and charger included.</div>
+        <div class="prod-footer"><div class="prod-price"><small>KD 45.00</small>KD 38.00</div><button class="add-btn" onclick="addToCart('Circular Saw')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">📏</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge best">Best Seller</span></div>
+        <div class="prod-name">Laser Level Kit</div>
+        <div class="prod-desc">Self-leveling, 15m range, tripod and carry case included.</div>
+        <div class="prod-footer"><div class="prod-price">KD 22.00</div><button class="add-btn" onclick="addToCart('Laser Level')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🪣</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge sale">Sale</span></div>
+        <div class="prod-name">Exterior Wall Paint</div>
+        <div class="prod-desc">4L, weather-resistant formula, UV protection. Available in 12 colors.</div>
+        <div class="prod-footer"><div class="prod-price"><small>KD 9.00</small>KD 7.20</div><button class="add-btn" onclick="addToCart('Wall Paint')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🔩</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge new">New</span></div>
+        <div class="prod-name">Bolt & Nut Assortment</div>
+        <div class="prod-desc">500-piece set, stainless steel, various sizes in a sorted organizer.</div>
+        <div class="prod-footer"><div class="prod-price">KD 6.80</div><button class="add-btn" onclick="addToCart('Bolt Set')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🧰</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge best">Top Pick</span></div>
+        <div class="prod-name">Electrician Tool Kit</div>
+        <div class="prod-desc">25-piece, fully insulated VDE-rated tools in a professional carry case.</div>
+        <div class="prod-footer"><div class="prod-price">KD 18.50</div><button class="add-btn" onclick="addToCart('Tool Kit')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🔌</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge new">New</span></div>
+        <div class="prod-name">Extension Cable Reel</div>
+        <div class="prod-desc">25m, 3-socket, heavy duty outdoor rated, auto-rewind mechanism.</div>
+        <div class="prod-footer"><div class="prod-price">KD 12.00</div><button class="add-btn" onclick="addToCart('Cable Reel')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🪜</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge sale">Sale</span></div>
+        <div class="prod-name">Aluminium Step Ladder</div>
+        <div class="prod-desc">6-step, foldable, 150kg load rated, non-slip rubber feet.</div>
+        <div class="prod-footer"><div class="prod-price"><small>KD 28.00</small>KD 22.50</div><button class="add-btn" onclick="addToCart('Step Ladder')">Add to cart</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🔫</div>
+      <div class="prod-body">
+        <div class="prod-badges"><span class="badge best">Best Seller</span></div>
+        <div class="prod-name">Cordless Drill Driver</div>
+        <div class="prod-desc">12V, variable speed, 10mm keyless chuck, includes bit set.</div>
+        <div class="prod-footer"><div class="prod-price">KD 26.00</div><button class="add-btn" onclick="addToCart('Drill Driver')">Add to cart</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="promo-section">
+  <div class="promo-grid">
+    <div class="promo-card dark">
+      <div class="promo-deco">🏗️</div>
+      <h3>Contractor discount program</h3>
+      <p>Register your business and save up to 20% on all bulk orders. Free delivery on orders over KD 50.</p>
+      <button class="promo-btn" onclick="showNotif('Opening contractor registration...')">Register now →</button>
+    </div>
+    <div class="promo-card amber">
+      <div class="promo-deco">⚡</div>
+      <h3>Power tool clearance sale</h3>
+      <p>Up to 30% off selected power tools this month. Limited stock — don't miss out.</p>
+      <button class="promo-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop sale →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-header">
+    <div class="section-title">Why choose ProBuild?</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Fast delivery</div>
+      <div class="feature-desc">Same-day delivery across Kuwait for orders placed before 12pm.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">Quality guaranteed</div>
+      <div class="feature-desc">All products come with manufacturer warranty and our quality promise.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">Best prices</div>
+      <div class="feature-desc">Price-match guarantee on all stocked items. We won't be beaten.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">Expert support</div>
+      <div class="feature-desc">Our hardware specialists are available 6 days a week to help you.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div class="section-title">What our customers say</div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Best hardware shop in Kuwait. Fast delivery and the product quality is excellent. My go-to for all contracting supplies."</div>
+      <div class="testimonial-author">
+        <div class="avatar">AK</div>
+        <div><div class="author-name">Ahmed Al-Kandari</div><div class="author-role">General Contractor</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"I've been buying tools here for 5 years. The contractor discount program saves me a lot every month. Highly recommended!"</div>
+      <div class="testimonial-author">
+        <div class="avatar">MR</div>
+        <div><div class="author-name">Mohammed Al-Rashidi</div><div class="author-role">Electrical Contractor</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <div class="testimonial-text">"Great selection of building materials and very knowledgeable staff. Helped me choose the right products for my villa renovation."</div>
+      <div class="testimonial-author">
+        <div class="avatar">SA</div>
+        <div><div class="author-name">Sara Al-Ajmi</div><div class="author-role">Interior Designer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Stay updated on deals & new stock</h2>
+  <p>Subscribe to get exclusive offers, early access to sales, and hardware tips.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Enter your email address" id="emailInput"/>
+    <button class="newsletter-btn" onclick="showNotif('Subscribed! Thank you.')">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 15L9 3L15 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 10.5H12.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        ProBuild Hardware
+      </div>
+      <p>Kuwait's trusted hardware and tools supplier since 2015. Serving contractors, builders, and DIY enthusiasts across the country.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Hand tools</a>
+      <a href="#">Power tools</a>
+      <a href="#">Fasteners</a>
+      <a href="#">Plumbing</a>
+      <a href="#">Electrical</a>
+      <a href="#">Safety gear</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About us</a>
+      <a href="#">Contractor program</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">📍 Ahmadi, Kuwait</a>
+      <a href="tel:+96522223333">📞 +965 2222 3333</a>
+      <a href="mailto:info@probuild.kw">✉️ info@probuild.kw</a>
+      <a href="#">🕐 Sat–Thu, 8am–6pm</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ProBuild Hardware. All rights reserved.</span>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<script>
+  let cartCount = 0;
+  function addToCart(item) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showNotif(item + ' added to cart!');
+  }
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    n.textContent = msg;
+    n.classList.add('show');
+    clearTimeout(window._notifTimer);
+    window._notifTimer = setTimeout(() => n.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
